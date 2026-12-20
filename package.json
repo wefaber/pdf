@@ -1,0 +1,16 @@
+{
+  "name": "pdf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Une las imagenes PNG/JPG de una carpeta en un solo PDF (orden numerico), en <carpeta>/PDF/",
+  "bin": {
+    "pdf": "./pdf.ts"
+  },
+  "files": [
+    "pdf.ts"
+  ],
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}
