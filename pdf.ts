@@ -4,8 +4,10 @@
 // Salida: <carpeta>/PDF/<nombre-carpeta>.pdf
 // Uso: pdf            (pide la ruta)
 //      pdf "<ruta>"   (sin preguntar)
+//      pdf --update   (actualiza el comando global instalado)
 
 import { PDFDocument } from "pdf-lib";
+import { selfUpdate } from "./self-update.ts";
 import { mkdir, readdir, stat } from "node:fs/promises";
 import { basename, extname, join, resolve } from "node:path";
 import * as readline from "node:readline/promises";
@@ -44,6 +46,7 @@ async function askPath(): Promise<string> {
 }
 
 async function main(): Promise<number> {
+  if (process.argv.includes("--update")) return selfUpdate(import.meta.dir, "pdf");
   const raw = process.argv[2] ?? (await askPath());
   if (!raw) {
     console.error("Ruta vacia.");
